@@ -9,12 +9,12 @@ import lombok.NoArgsConstructor;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class UserResponseDTO {
-    private Integer userId;
+public class UserProfileResponseDTO {
+    private String id;
     private String firstname;
     private String lastname;
     private String email;
     private String phone;
     private String userPhoto;
-    private AddressResponseDTO address;
+    private AddressProfileResponseDTO address;
 }

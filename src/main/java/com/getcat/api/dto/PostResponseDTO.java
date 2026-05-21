@@ -9,10 +9,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class AddressResponseDTO {
-    private Integer addressId;
-    private String buildingNum;
-    private String street;
-    private String city;
-    private String postalCode;
+public class PostResponseDTO {
+    private String message;
 }

@@ -25,6 +25,7 @@ public class CloudinaryUploadController {
         System.out.println("request arrived");
         System.out.println(file.getOriginalFilename());
         String email = authentication.getName();
+        System.out.println(authentication.getName());
         String imageUrl = cloudinaryService.uploadFile(file, email);
         return ResponseEntity.ok(imageUrl);
     }
