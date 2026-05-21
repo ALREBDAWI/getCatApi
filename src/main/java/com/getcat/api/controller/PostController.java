@@ -1,9 +1,12 @@
 package com.getcat.api.controller;
 
 
+import com.getcat.api.dto.PostRequestDTO;
+import com.getcat.api.dto.PostResponseDTO;
 import com.getcat.api.model.Post;
 import com.getcat.api.service.PostService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,8 +27,11 @@ public class PostController {
     }
 
     @PostMapping
-    public Post createPost(@RequestBody Post post) {
-        return postService.createPost(post);
+    public PostResponseDTO createPost(@RequestBody PostRequestDTO postRequestDTO,
+                                      Authentication authentication
+                                    ){
+        String email = authentication.getName();
+        return postService.createPost(postRequestDTO, email);
     }
 
     @PutMapping("/{id}")

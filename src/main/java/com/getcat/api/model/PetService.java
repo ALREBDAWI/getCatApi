@@ -9,7 +9,7 @@ import lombok.*;
 @AllArgsConstructor
 @Entity
 @Table(name = "ref_services")
-public class Service {
+public class PetService {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -14,9 +14,8 @@ import java.time.LocalDate;
 public class PostRequestDTO {
     private String description;
     private String animalPhoto;
-    private String startDate;
-    private String endDate;
-    private Integer userId;
+    private LocalDate startDate;
+    private LocalDate endDate;
     private Integer serviceId;
     private Integer animalId;
 
