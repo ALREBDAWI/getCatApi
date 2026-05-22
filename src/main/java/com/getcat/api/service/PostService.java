@@ -20,8 +20,11 @@ public class PostService {
     private final PetServiceRepo petServiceRepo;
     private final AnimalRepo animalRepo;
 
-    public List<Post> getAllPosts(){
-        return postRepo.findAll();
+    public List<PostResponseDTO> getAllPosts(){
+        List<Post> posts =  postRepo.findAll();
+        return posts.stream()
+                .map(this::mapToPostResponse)
+                .toList();
     }
 
     public Post getPostById(Integer id){

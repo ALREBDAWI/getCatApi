@@ -25,7 +25,7 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable())
 
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/v1/auth/**", "/api/test/**", "/me/**")
+                        .requestMatchers("/api/v1/auth/**", "/api/test/**", "/me/**", "/api/posts/**")
                         .permitAll()
                         .requestMatchers("/api/users/admin/**").hasRole("ADMIN")
                         // ant other request needs auth

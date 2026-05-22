@@ -29,4 +29,13 @@ public class CloudinaryService {
         System.out.println("upload success: " + uploadResult);
         return imageUrl;
     }
+
+    public String uploadPostImage(MultipartFile file) throws IOException {
+        Map uploadResult = cloudinary.uploader().upload(
+                file.getBytes(),
+                ObjectUtils.emptyMap()
+        );
+        return uploadResult.get("secure_url").toString();
+
+    }
 }

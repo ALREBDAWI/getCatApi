@@ -19,7 +19,7 @@ public class CloudinaryUploadController {
     private final CloudinaryService cloudinaryService;
 
     @PostMapping("/upload")
-    public ResponseEntity<?> uploadImage(@RequestParam("image") MultipartFile file,
+    public ResponseEntity<?> uploadProfileImage(@RequestParam("image") MultipartFile file,
                                          Authentication authentication
     ) throws IOException {
         System.out.println("request arrived");
@@ -30,4 +30,13 @@ public class CloudinaryUploadController {
         return ResponseEntity.ok(imageUrl);
     }
 
+    @PostMapping("/upload-post-image")
+    public ResponseEntity<?> uploadPostImage(
+            @RequestParam("image") MultipartFile file
+    ) throws IOException {
+
+        String imageUrl = cloudinaryService.uploadPostImage(file);
+
+        return ResponseEntity.ok(imageUrl);
+    }
 }
