@@ -1,5 +1,6 @@
 package com.getcat.api.dto;
 
+import com.getcat.api.enums.ServiceType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -12,5 +13,5 @@ import lombok.NoArgsConstructor;
 public class PetServiceBasicDTO {
     private Integer serviceId;
 
-    private String serviceType;
+    private ServiceType serviceType;
 }

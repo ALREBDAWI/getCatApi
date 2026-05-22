@@ -1,4 +1,5 @@
 package com.getcat.api.model;
+import com.getcat.api.enums.BookingStatus;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;

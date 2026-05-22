@@ -2,8 +2,7 @@ package com.getcat.api.auth;
 
 
 import com.getcat.api.config.JwtService;
-import com.getcat.api.model.Role;
-import com.getcat.api.model.RoleEnum;
+import com.getcat.api.enums.RoleEnum;
 import com.getcat.api.model.User;
 import com.getcat.api.repo.RoleRepo;
 import com.getcat.api.repo.UserRepo;

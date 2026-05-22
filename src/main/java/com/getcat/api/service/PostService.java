@@ -32,10 +32,10 @@ public class PostService {
         User user = userRepo.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
 
-        Animal animal = animalRepo.findById(postRequestDTO.getAnimalId())
+        Animal animal = animalRepo.findBySpecies(postRequestDTO.getAnimalSpecies())
                 .orElseThrow(() -> new RuntimeException("Animal not found"));
 
-        PetService petService = petServiceRepo.findById(postRequestDTO.getServiceId())
+        PetService petService = petServiceRepo.findPetServiceByServiceType(postRequestDTO.getServiceType())
                 .orElseThrow(() -> new RuntimeException("service not found"));
 
         Post post = new Post();

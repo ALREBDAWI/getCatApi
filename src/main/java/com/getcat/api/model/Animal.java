@@ -1,5 +1,6 @@
 package com.getcat.api.model;
 
+import com.getcat.api.enums.AnimalSpecies;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -16,6 +17,7 @@ public class Animal {
     @Column(name = "animal_id")
     private Integer animalId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "species", length = 50,unique = true, nullable = false)
-    private String species;
+    private AnimalSpecies species;
 }

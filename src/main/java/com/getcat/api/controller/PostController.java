@@ -26,7 +26,7 @@ public class PostController {
         return postService.getPostById(id);
     }
 
-    @PostMapping
+    @PostMapping("/create_post")
     public PostResponseDTO createPost(@RequestBody PostRequestDTO postRequestDTO,
                                       Authentication authentication
                                     ){

@@ -1,4 +1,4 @@
-package com.getcat.api.model;
+package com.getcat.api.enums;
 
 public enum BookingStatus {
     pending,

@@ -1,7 +1,7 @@
 package com.getcat.api.service;
 
 import com.getcat.api.model.Booking;
-import com.getcat.api.model.BookingStatus;
+import com.getcat.api.enums.BookingStatus;
 import com.getcat.api.model.Post;
 import com.getcat.api.model.User;
 import com.getcat.api.repo.BookingRepo;

@@ -1,5 +1,9 @@
 package com.getcat.api.dto;
 
+import com.getcat.api.enums.AnimalSpecies;
+import com.getcat.api.enums.ServiceType;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -16,7 +20,9 @@ public class PostRequestDTO {
     private String animalPhoto;
     private LocalDate startDate;
     private LocalDate endDate;
-    private Integer serviceId;
-    private Integer animalId;
+
+    private ServiceType serviceType;
+
+    private AnimalSpecies animalSpecies;
 
 }
