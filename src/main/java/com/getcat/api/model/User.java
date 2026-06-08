@@ -51,7 +51,7 @@ public class User implements UserDetails {
     private Boolean isBlocked = false;
 
     //@ManyToOne is the annotation for FK
-    @ManyToOne(fetch = FetchType.LAZY) //lazy fetch will not get address details without asking
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL) //lazy fetch will not get address details without asking
     @JoinColumn(name = "address_id")
     private Address address;
 

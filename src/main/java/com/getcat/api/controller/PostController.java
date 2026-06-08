@@ -41,7 +41,7 @@ public class PostController {
 
     @DeleteMapping("/{id}")
     public void softDeletePost(@PathVariable Integer id) {
-        postService.hardDeletePost(id);
+        postService.softDeletePost(id);
     }
 
     @DeleteMapping
