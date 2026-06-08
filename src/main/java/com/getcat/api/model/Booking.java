@@ -29,7 +29,7 @@ public class Booking {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "booking_status", columnDefinition = "status_type default 'pending'")
-    private BookingStatus bookingStatus = BookingStatus.pending; // default value
+    private BookingStatus bookingStatus = BookingStatus.PENDING; // default value
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")

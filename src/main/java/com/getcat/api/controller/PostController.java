@@ -3,6 +3,7 @@ package com.getcat.api.controller;
 
 import com.getcat.api.dto.PostRequestDTO;
 import com.getcat.api.dto.PostResponseDTO;
+import com.getcat.api.enums.ServiceType;
 import com.getcat.api.model.Post;
 import com.getcat.api.service.PostService;
 import lombok.RequiredArgsConstructor;
@@ -17,13 +18,13 @@ import java.util.List;
 public class PostController {
     private final PostService postService;
     @GetMapping("/all-posts")
-    public List<PostResponseDTO> getAllPosts() {
-        return postService.getAllPosts();
+    public List<PostResponseDTO> getAllPosts(@RequestParam (required = false) ServiceType serviceType) {
+        return postService.getAllPosts(serviceType);
     }
 
     @GetMapping("/{id}")
-    public Post getPostById(@PathVariable Integer id) {
-        return postService.getPostById(id);
+    public PostResponseDTO getPostById(@PathVariable Integer id) {
+        return postService.getPostResponseById(id);
     }
 
     @PostMapping("/create_post")
@@ -35,7 +36,7 @@ public class PostController {
     }
 
     @PutMapping("/{id}")
-    public Post updatePost(@RequestBody Integer id, Post post) {
+    public PostResponseDTO updatePost(@RequestBody Integer id, Post post) {
         return postService.updatePost(id,post);
     }
 

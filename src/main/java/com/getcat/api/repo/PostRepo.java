@@ -1,9 +1,13 @@
 package com.getcat.api.repo;
 
+import com.getcat.api.enums.ServiceType;
 import com.getcat.api.model.Post;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 @Repository
 public interface PostRepo extends JpaRepository<Post,Integer> {
+    List<Post> findAllByPetService_ServiceType(ServiceType serviceType);
 }

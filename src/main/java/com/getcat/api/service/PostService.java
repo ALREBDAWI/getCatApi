@@ -1,6 +1,7 @@
 package com.getcat.api.service;
 
 import com.getcat.api.dto.*;
+import com.getcat.api.enums.ServiceType;
 import com.getcat.api.model.Animal;
 import com.getcat.api.model.PetService;
 import com.getcat.api.model.Post;
@@ -20,15 +21,25 @@ public class PostService {
     private final PetServiceRepo petServiceRepo;
     private final AnimalRepo animalRepo;
 
-    public List<PostResponseDTO> getAllPosts(){
-        List<Post> posts =  postRepo.findAll();
+    public List<PostResponseDTO> getAllPosts(ServiceType serviceType){
+        List<Post> posts;
+        if (serviceType != null) {
+            posts = postRepo.findAllByPetService_ServiceType(serviceType);
+        }else {
+            posts = postRepo.findAll();
+        }
         return posts.stream()
                 .map(this::mapToPostResponse)
                 .toList();
     }
 
     public Post getPostById(Integer id){
-        return postRepo.findById(id).orElseThrow(() -> new RuntimeException("Post not found with id: " + id));
+        return postRepo.findById(id)
+                .orElseThrow(() -> new RuntimeException("Post not found with id: " + id));
+    }
+
+    public PostResponseDTO getPostResponseById(Integer id){
+        return mapToPostResponse(getPostById(id));
     }
 
     public PostResponseDTO createPost(PostRequestDTO postRequestDTO, String email){
@@ -91,7 +102,7 @@ public class PostService {
                 .build();
     }
 
-    public Post updatePost(Integer id, Post post){
+    public PostResponseDTO updatePost(Integer id, Post post){
         Post existing = getPostById(id);
 
         if (post.getDescription() != null)
@@ -106,7 +117,8 @@ public class PostService {
         if (post.getEndDate() != null)
             existing.setEndDate(post.getEndDate());
 
-        return postRepo.save(existing);
+        postRepo.save(existing);
+        return mapToPostResponse(existing);
     }
 
     public void softDeletePost(Integer id){

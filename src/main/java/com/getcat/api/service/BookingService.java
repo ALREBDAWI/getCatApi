@@ -39,7 +39,7 @@ public class BookingService {
         Booking booking = new Booking();
         booking.setUser(user);
         booking.setPost(post);
-        booking.setBookingStatus(BookingStatus.pending);
+        booking.setBookingStatus(BookingStatus.PENDING);
 
         return bookingRepo.save(booking);
 

@@ -1,5 +1,6 @@
 package com.getcat.api.controller;
 
+import com.getcat.api.dto.UserPublicProfileResponseDTO;
 import com.getcat.api.dto.UserRequestDTO;
 import com.getcat.api.dto.UserProfileResponseDTO;
 import com.getcat.api.service.UserService;
@@ -25,8 +26,8 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserProfileResponseDTO> getUserById(@PathVariable Integer id){
-        return ResponseEntity.ok(userService.getUserById(id)); //ResponseEntity.ok means if status is 200
+    public ResponseEntity<UserPublicProfileResponseDTO> getUserById(@PathVariable Integer id){
+        return ResponseEntity.ok(userService.getPublicUserById(id)); //ResponseEntity.ok means if status is 200
     }
 
     /**

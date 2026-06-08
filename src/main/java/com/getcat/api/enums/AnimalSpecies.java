@@ -4,5 +4,7 @@ public enum AnimalSpecies {
     CAT,
     DOG,
     BIRD,
-    LIZARD
+    LIZARD,
+    RABBIT,
+    HAMSTER
 }

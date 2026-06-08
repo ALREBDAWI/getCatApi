@@ -1,8 +1,6 @@
 package com.getcat.api.service;
 
-import com.getcat.api.dto.AddressProfileResponseDTO;
-import com.getcat.api.dto.UserRequestDTO;
-import com.getcat.api.dto.UserProfileResponseDTO;
+import com.getcat.api.dto.*;
 import com.getcat.api.model.Address;
 import com.getcat.api.model.User;
 import com.getcat.api.repo.RoleRepo;
@@ -31,6 +29,27 @@ public class UserService {
                     .build();
         }
         return UserProfileResponseDTO.builder()
+                .id(user.getUserId())
+                .firstname(user.getFirstname())
+                .lastname(user.getLastname())
+                .email(user.getEmail())
+                .phone(user.getPhone())
+                .userPhoto(user.getUserPhoto())
+                .address(addressProfileResponseDTO)
+                .build();
+    }
+
+    private UserPublicProfileResponseDTO mapToPublicResponseDTO(User user){
+        AddressPublicResponseDtp addressProfileResponseDTO = null;
+        //if the address is null we fill the address dto with null values to avoid NullPointerException
+        if(user.getAddress() != null){
+            addressProfileResponseDTO.builder()
+                    .city(user.getAddress().getCity())
+                    .postalCode(user.getAddress().getPostalCode())
+                    .build();
+        }
+        return UserPublicProfileResponseDTO.builder()
+                .id(user.getUserId())
                 .firstname(user.getFirstname())
                 .lastname(user.getLastname())
                 .email(user.getEmail())
@@ -50,6 +69,12 @@ public class UserService {
     public UserProfileResponseDTO getUserById(Integer id){
          User user = userRepo.findById(id).orElseThrow(()->new RuntimeException("user not found with id "+id));
          return mapToResponseDTO(user);
+    }
+
+    // this method is used to get user data for public usage (without the exact address)
+    public UserPublicProfileResponseDTO getPublicUserById(Integer id){
+        User user = userRepo.findById(id).orElseThrow(()->new RuntimeException("user not found with id "+id));
+        return mapToPublicResponseDTO(user);
     }
 
     public UserProfileResponseDTO getUserByEmail(String email){

@@ -97,7 +97,9 @@ CREATE TABLE comments(
 );
 
 CREATE TYPE status_type AS ENUM (
-    'pending', 'confirmed', 'cancelled'
+    'PENDING',
+    'BOOKED',
+    'CANCELLED'
 );
 
 CREATE TABLE bookings(
