@@ -4,11 +4,11 @@ import com.getcat.api.enums.ServiceType;
 import jakarta.persistence.*;
 import lombok.*;
 
+@Entity
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity
 @Table(name = "ref_services")
 public class PetService {
 

@@ -43,7 +43,7 @@ public class UserService {
         AddressPublicResponseDtp addressProfileResponseDTO = null;
         //if the address is null we fill the address dto with null values to avoid NullPointerException
         if(user.getAddress() != null){
-            addressProfileResponseDTO.builder()
+            addressProfileResponseDTO = AddressPublicResponseDtp.builder()
                     .city(user.getAddress().getCity())
                     .postalCode(user.getAddress().getPostalCode())
                     .build();

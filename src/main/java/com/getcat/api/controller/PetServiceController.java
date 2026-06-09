@@ -1,5 +1,6 @@
 package com.getcat.api.controller;
 
+import com.getcat.api.dto.PetServiceResponseDTO;
 import com.getcat.api.model.PetService;
 import com.getcat.api.service.PetServiceService;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +17,7 @@ public class PetServiceController {
     private final PetServiceService petServiceService;
 
     @GetMapping
-    public List<PetService> getAllServices(){
+    public List<PetServiceResponseDTO> getAllServices(){
         return petServiceService.getAllServices();
     }
 }

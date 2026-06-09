@@ -28,7 +28,7 @@ public class Booking {
     private LocalDateTime bookingDate;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "booking_status", columnDefinition = "status_type default 'pending'")
+    @Column(name = "booking_status", columnDefinition = "status_type default 'PENDING'")
     private BookingStatus bookingStatus = BookingStatus.PENDING; // default value
 
     @ManyToOne(fetch = FetchType.LAZY)
